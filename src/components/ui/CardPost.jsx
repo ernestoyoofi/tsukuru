@@ -1,8 +1,30 @@
-import { Calendar, HourglassEnd } from "@gravity-ui/icons";
+import { Calendar, HourglassEnd, Pencil } from "@gravity-ui/icons";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import formatArticleDate from "@/lib/date-format";
 import ThumbnailPost from "./ThumbnailPost";
+
+function ArticleDates({ date, update }) {
+  const dateLabel = formatArticleDate(date);
+  const updateLabel = formatArticleDate(update);
+
+  return (
+    <>
+      {dateLabel && (
+        <div className="flex items-center">
+          <Calendar width={14} height={14} className="rotate-2" />
+          <span className="ml-2">{dateLabel}</span>
+        </div>
+      )}
+      {updateLabel && (
+        <div className="flex items-center">
+          <Pencil width={14} height={14} />
+          <span className="ml-2">Updated {updateLabel}</span>
+        </div>
+      )}
+    </>
+  );
+}
 
 export default function CardPost({
   data = {},
@@ -29,7 +51,7 @@ export default function CardPost({
         <p className={cn("text-neutral-600 line-clamp-2", descriptionclass)}>
           {data?.description || "..."}
         </p>
-        <div className="flex items-center gap-4 text-sm text-neutral-500 mt-2.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-500 mt-2.5">
           <div
             className="flex items-center"
             title={data?.reading_time?.text || "Not A Time Format"}
@@ -37,10 +59,7 @@ export default function CardPost({
             <HourglassEnd width={14} height={14} className="rotate-6" />
             <span className="ml-2">{data?.reading_time?.text || "NaTF"}</span>
           </div>
-          <div className="flex items-center">
-            <Calendar width={14} height={14} className="rotate-2" />
-            <span className="ml-2">{formatArticleDate(data?.date)}</span>
-          </div>
+          <ArticleDates date={data?.date} update={data?.update} />
         </div>
       </Link>
     );
@@ -73,7 +92,7 @@ export default function CardPost({
           <p className={cn("text-neutral-600 line-clamp-2", descriptionclass)}>
             {data?.description || "..."}
           </p>
-          <div className="flex items-center gap-4 text-sm text-neutral-500 mt-2.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-500 mt-2.5">
             <div
               className="flex items-center"
               title={data?.reading_time?.text || "Not A Time Format"}
@@ -81,10 +100,7 @@ export default function CardPost({
               <HourglassEnd width={14} height={14} className="rotate-6" />
               <span className="ml-2">{data?.reading_time?.text || "NaTF"}</span>
             </div>
-            <div className="flex items-center">
-              <Calendar width={14} height={14} className="rotate-2" />
-              <span className="ml-2">{formatArticleDate(data?.date)}</span>
-            </div>
+            <ArticleDates date={data?.date} update={data?.update} />
           </div>
         </div>
       </Link>
@@ -103,7 +119,7 @@ export default function CardPost({
         <p className={cn("text-neutral-600 line-clamp-2", descriptionclass)}>
           {data?.description}
         </p>
-        <div className="flex items-center gap-4 text-sm text-neutral-500 mt-2.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-500 mt-2.5">
           <div
             className="flex items-center"
             title={data?.reading_time?.text || "Not A Time Format"}
@@ -111,10 +127,7 @@ export default function CardPost({
             <HourglassEnd width={14} height={14} className="rotate-6" />
             <span className="ml-2">{data?.reading_time?.text || "NaTF"}</span>
           </div>
-          <div className="flex items-center">
-            <Calendar width={14} height={14} className="rotate-2" />
-            <span className="ml-2">{formatArticleDate(data?.date)}</span>
-          </div>
+          <ArticleDates date={data?.date} update={data?.update} />
         </div>
       </div>
     </Link>

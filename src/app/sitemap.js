@@ -1,4 +1,5 @@
 import loadConfig from "@/lib/load-config";
+import { buildCanonicalUrl } from "@/lib/metadata";
 import {
   Fn_GetListArticleCard,
   Fn_GetListCategories,
@@ -13,25 +14,39 @@ export default async function sitemap() {
   const listCategory = await Fn_GetListCategories({ limit: 60 }); // Get Category
   const listArticle = await Fn_GetListArticleCard({ limit: 60 }); // Get Article
 
-  const listCategoryXML = listCategory.map((items) => ({
-    url: new URL(`/category/${items.name}`, urlOrigin).toString(),
-    lastModified: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1),
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  const listCategoryXML = listCategory.map((items) => {
+    const categoryArticles = listArticle.filter(
+      (article) => article.category === items.name,
+    );
+    const latestDate = categoryArticles.reduce((latest, article) => {
+      const candidate = new Date(article.update || article.date);
+      return Number.isNaN(candidate.getTime())
+        ? latest
+        : !latest || candidate > latest
+          ? candidate
+          : latest;
+    }, null);
+
+    return {
+      url: buildCanonicalUrl(loadconfig, `/category/${items.name}`),
+      lastModified: latestDate || new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    };
+  });
   
   const listArticleXML = listArticle.map((items) => ({
-    url: new URL(`/${items.slug}`, urlOrigin).toString(),
-    lastModified: new Date(items.date),
+    url: buildCanonicalUrl(loadconfig, `/${items.slug}`),
+    lastModified: new Date(items.update || items.date),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   return [
     {
-      url: urlOrigin,
+      url: buildCanonicalUrl(loadconfig, "/") || urlOrigin,
       lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: "daily",
       priority: 1,
     },
     ...listArticleXML,

@@ -6,7 +6,7 @@ date: "2026-08-22T15:25:02.555Z"
 author: ["@ernestoyoofi <github/ernestoyoofi>"]
 tags: ["Tsukuru", "Development", "Tutorial", "Setup"]
 category: "tutorial"
-canonical: "https://tsukuru.yupipii.my.id/how-to-use-tsukuru-config-and-deploy"
+update: "2026-12-07T00:00:00.000Z"
 slug: "how-to-use-tsukuru-config-and-deploy"
 codelink: "eHFP1toU"
 draft: false
@@ -62,6 +62,7 @@ image: "/image/my-post.webp"
 title: "My New Blog Post"
 description: "A short description of the post with at least 16 characters."
 date: "2026-08-25T10:00:00.000Z"
+update: "2026-12-07T00:00:00.000Z"
 author: ["@yourname"]
 tags: ["Tutorial", "Getting Started"]
 category: "tutorial"
@@ -80,10 +81,10 @@ Your content starts here. You can use standard Markdown and MDX features.
 | `title` | string | Yes | - | Post title (min 2 chars) |
 | `description` | string | Yes | - | Post description (min 16 chars) |
 | `date` | string | Yes | - | ISO date string |
+| `update` | string | No | `null` | ISO date string for the latest article revision |
 | `author` | string \| string[] | No | `null` | Author name(s) |
 | `tags` | string[] | No | `[]` | Post tags |
 | `category` | string | No | `"global"` | Post category |
-| `canonical` | string | No | `null` | Canonical URL |
 | `slug` | string | No | filename | URL slug |
 | `codelink` | string | No | `null` | Short code for link |
 | `draft` | boolean | No | `false` | Hide from production |

@@ -2,23 +2,7 @@
 
 An article publishing engine for static sites built with Next.js.
 
-### Project structure
-
-```txt
-tsukuru/                                   → Init project
-├─ .github
-│   └─ workflows
-│       └─ tsukuru.yml                     → GitHub Actions workflow (optional if you build locally)
-├─ posts/*                                 → Blog posts
-├─ public/
-│   ├─ assets/                             → Site-wide assets, such as header and footer icons
-│   │   ├─ icon-header.svg (or .webp/.png) → Custom header title image or icon
-│   │   └─ icon-footer.svg (or .webp/.png) → Custom footer title image or icon
-│   └─ images/                             → Images used in blog posts
-├─ favicon.ico                             → Site favicon
-├─ CNAME                                   → Custom domain for GitHub Pages
-└─ tsukuru.config.js                       → Tsukuru template configuration
-```
+> To easy install tsukuru, use [this script!](https://github.com/ernestoyoofi/tsukuru/tree/setup/script).
 
 ### Validate Posts
 
@@ -96,8 +80,8 @@ are loaded in the visitor's browser and no analytics server runtime is needed.
 - [x] Create script init for installer, preview and check validate format (`tsukuru init`, `tsukuru view`, `tsukuru build`, `tsukuru validate`), [please check here!](https://github.com/ernestoyoofi/tsukuru/tree/setup/script)
 - [x] Adding analytics
 - [x] Add dark mode
+- [x] Adding option llms.txt generator
 - [ ] Add page pad to limit view
-- [ ] Adding option llms.txt generator
 
 <!--
 > Named after Tsukuru (創る) the Japanese art of bringing something meaningful into existence. Built for those who want full creative control over both their words and the canvas they live on.

@@ -51,6 +51,7 @@ export async function generateMetadata({ params }) {
     title: readInfo.metadata.title || "",
     description: readInfo.metadata.description || "",
     image: readInfo.metadata.image || null,
+    path_canonical: `/${slug}`,
   });
   return joiningMetaConfig;
 }

@@ -30,11 +30,128 @@ function parseAuthor(raw) {
   return { label, pict: genPict ? genPict(username) : null };
 }
 
-async function stripMdxTags(str) {
-  const noMdx = str
+export async function MdxToMarkdown(str) {
+  const protectedCode = [];
+  const source = String(str).replace(
+    /(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g,
+    (code) => {
+      const index = protectedCode.length;
+      protectedCode.push(code);
+      return `TSUKURU_PROTECTED_CODE_${index}_`;
+    },
+  );
+  const attributeValue = (attributes, name) =>
+    attributes.match(new RegExp(`(?:^|\\s)${name}=["']([^"']+)["']`, "i"))?.[1];
+  const dedent = (text) => {
+    const lines = text.trim().split("\n");
+    const indents = lines
+      .filter((line) => line.trim())
+      .map((line) => (line.match(/^\s*/) || [""])[0].length);
+    const commonIndent = indents.length ? Math.min(...indents) : 0;
+    return lines.map((line) => line.slice(commonIndent)).join("\n").trim();
+  };
+
+  let converted = source;
+
+  converted = converted.replace(
+        /<Callout\b([^>]*)>([\s\S]*?)<\/Callout>/gi,
+        (_match, attributes, children) => {
+          const title = attributeValue(attributes, "title")?.trim();
+          const content = children.trim().replace(/^/gm, "> ");
+          return title
+            ? `> **${title}**\n>\n${content}`
+            : content;
+        },
+      );
+
+      converted = converted.replace(
+        /<Badge\b([^>]*)>([\s\S]*?)<\/Badge>/gi,
+        (_match, _attributes, children) => `**${children.trim()}**`,
+      );
+
+      converted = converted.replace(
+        /<Tabs\b[^>]*>([\s\S]*?)<\/Tabs>/gi,
+        (_match, children) => {
+          const tabs = [...children.matchAll(/<Tab\b([^>]*)>([\s\S]*?)<\/Tab>/gi)]
+            .map((tab) => {
+              const label = attributeValue(tab[1], "label")?.trim() || "Tab";
+              const content = dedent(tab[2]);
+              return `### ${label}\n\n${content}`;
+            });
+          return tabs.join("\n\n");
+        },
+      );
+
+      converted = converted.replace(
+        /<Accordions\b[^>]*>([\s\S]*?)<\/Accordions>/gi,
+        (_match, children) => {
+          const items = [...children.matchAll(/<Accordion\b([^>]*)>([\s\S]*?)<\/Accordion>/gi)]
+            .map((accordion) => {
+              const title = attributeValue(accordion[1], "title")?.trim() || "Details";
+              const content = dedent(accordion[2]).replace(/^[ \t]{4}/gm, "");
+              return `**${title}**\n\n${content}`;
+            });
+          return items.join("\n\n");
+        },
+      );
+
+      converted = converted.replace(
+        /<Mermaid\b([^\n]*?)\/\s*>/gi,
+        (_match, attributes) => {
+          const chart = attributeValue(attributes, "chart")?.trim();
+          return chart ? `\`\`\`mermaid\n${chart}\n\`\`\`` : "";
+        },
+      );
+
+      converted = converted.replace(
+        /<Mermaid\b([^>]*)>([\s\S]*?)<\/Mermaid>/gi,
+        (_match, attributes, children) => {
+          const chart = attributeValue(attributes, "chart")?.trim() || children.trim();
+          return chart ? `\`\`\`mermaid\n${chart}\n\`\`\`` : "";
+        },
+      );
+
+  converted = converted.replace(
+    /<(?:Iframe|iframe)\b([^>]*?)\s*\/?>/gis,
+    (_match, attributes) => {
+      const src = attributeValue(attributes, "src");
+      return src
+        ? `[Embedding content](${src})`
+        : "[Embedding content]()";
+    },
+  );
+
+  converted = converted.replace(
+    /TSUKURU_PROTECTED_CODE_(\d+)_/g,
+    (_match, index) => protectedCode[Number(index)],
+  );
+
+  converted = converted.replace(
+    /```([^\n]*)\n([\s\S]*?)```/g,
+    (_match, language, code) => {
+      const lines = code.replace(/\n$/, "").split("\n");
+      const indents = lines
+        .filter((line) => line.trim())
+        .map((line) => (line.match(/^\s*/) || [""])[0].length);
+      const commonIndent = indents.length ? Math.min(...indents) : 0;
+      const normalized = lines
+        .map((line) => line.slice(commonIndent))
+        .join("\n")
+        .trimEnd();
+      return `\`\`\`${language}\n${normalized}\n\`\`\``;
+    },
+  );
+
+  return converted
     .replace(RE_MDX_IMPORT, "")
     .replace(RE_MDX_EXPORT, "")
-    .replace(RE_MDX_TAG, "");
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+async function stripMdxTags(str) {
+  const markdown = await MdxToMarkdown(str);
+  const noMdx = markdown.replace(RE_MDX_TAG, "");
   const file = await remark().use(strip).process(noMdx);
   return String(file).replace(/\s+/g, " ").trim();
 }
@@ -43,16 +160,6 @@ function isValidDate(str) {
   if (typeof str !== "string") return false;
   const t = new Date(str).getTime();
   return !Number.isNaN(t);
-}
-
-function isValidUrl(str) {
-  if (typeof str !== "string") return false;
-  try {
-    const u = new URL(str);
-    return u.protocol === "http:" || u.protocol === "https:";
-  } catch {
-    return false;
-  }
 }
 
 function isValidStringArray(val) {
@@ -117,10 +224,10 @@ export default async function ContentParser(strFileMDX = "", fileName = "") {
     title: data.title,
     description: data.description,
     date: data.date,
+    update: null,
     author: null,
     tags: [],
     category: "global",
-    canonical: null,
     slug: null,
     codelink: null,
     draft: false,
@@ -185,11 +292,11 @@ export default async function ContentParser(strFileMDX = "", fileName = "") {
     }
   }
 
-  if (data.canonical !== undefined && data.canonical !== null) {
-    if (isValidUrl(data.canonical)) {
-      meta.canonical = data.canonical;
+  if (data.update !== undefined && data.update !== null) {
+    if (typeof data.update === "string" && isValidDate(data.update)) {
+      meta.update = data.update;
     } else {
-      errors.push("canonical: must be a valid http/https URL");
+      errors.push("update: must be a valid date string (ISO/timestamp/date format)");
     }
   }
 

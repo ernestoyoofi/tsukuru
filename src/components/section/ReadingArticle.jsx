@@ -1,4 +1,4 @@
-import { ArrowLeft, Calendar, HourglassEnd } from "@gravity-ui/icons";
+import { ArrowLeft, Calendar, HourglassEnd, Pencil } from "@gravity-ui/icons";
 import Link from "next/link";
 import formatArticleDate from "@/lib/date-format";
 import CardPost from "../ui/CardPost";
@@ -26,7 +26,7 @@ export default function ReadingArticle({ data = {} }) {
         </h1>
         <div
           data-section="box-info"
-          className="flex items-center gap-4 text-sm text-neutral-500"
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-500"
         >
           <div
             className="flex items-center"
@@ -43,6 +43,14 @@ export default function ReadingArticle({ data = {} }) {
               {formatArticleDate(data?.metadata?.date)}
             </span>
           </div>
+          {formatArticleDate(data?.metadata?.update) && (
+            <div className="flex items-center">
+              <Pencil width={14} height={14} />
+              <span className="ml-2">
+                Updated {formatArticleDate(data?.metadata?.update)}
+              </span>
+            </div>
+          )}
         </div>
         <ThumbnailPost
           className="mt-4"
@@ -62,7 +70,9 @@ export default function ReadingArticle({ data = {} }) {
         </h4>
         <div className="w-full border-t border-dashed border-neutral-300"></div> */}
         <h4 className="font-semibold my-2">
-          <span className="mr-1 font-bold text-blue-400 underline">#</span>
+          <span className="mr-1 font-bold text-neutral-600 dark:text-neutral-400 underline">
+            #
+          </span>
           Latest Posts
         </h4>
         <div className="w-full">
@@ -83,7 +93,9 @@ export default function ReadingArticle({ data = {} }) {
           ))}
         </div>
         <h4 className="font-semibold my-2">
-          <span className="mr-1 font-bold text-blue-400 underline">#</span>
+          <span className="mr-1 font-bold text-neutral-600 dark:text-neutral-400 underline">
+            #
+          </span>
           Categories
         </h4>
         <div className="w-full">

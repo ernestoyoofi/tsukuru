@@ -45,7 +45,7 @@ export const useSearchMinisearchData = create((set) => ({
   fetchDataIndexing: async () => {
     set({ status_fetch: "working", error_msg: null });
     try {
-      const getdataIndexing = await fetch(globalPath, {
+      const getdataIndexing = await fetch(`${globalPath}?t=${Date.now()}`, {
         cache: "force-cache",
         redirect: "follow",
       });

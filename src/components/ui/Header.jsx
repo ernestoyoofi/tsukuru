@@ -144,12 +144,13 @@ export default function Header({ data = {} }) {
           <button
             type="button"
             className="w-[50px] min-w-[50px] h-[50px] flex items-center cursor-pointer active:scale-95 duration-150 outline-none"
-            aria-label="Navigation"
+            aria-label="Click to search other articles"
+            title="Click to search other articles"
             onClick={() => {
               setopensearchbox(true);
             }}
           >
-            <span className="absolute -ml-[56px] text-[0.7rem] font-mono inline-block p-0.5 px-2 rounded-md border border-neutral-200 bg-white text-neutral-600 pointer-events-none duration-200 max-sm:opacity-0">
+            <span className="absolute -ml-[60px] text-[0.7rem] font-mono inline-block p-0.5 px-2 rounded-md border border-neutral-200 bg-white text-neutral-600 pointer-events-none duration-200 max-sm:opacity-0">
               ctrl+k
             </span>
             <div className="w-[50px] min-w-[50px] h-[50px] flex items-center justify-center">

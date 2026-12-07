@@ -18,9 +18,10 @@ export default async function Page_ListArticle_ByCategory({ params }) {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
 
-  const joiningMetaConfig = GenerateMetadata({
+  const joiningMetaConfig = await GenerateMetadata({
     title: `Category: ${slug}`,
     description: `Category: ${slug}`,
+    path_canonical: `/category/${slug}`,
   });
   return joiningMetaConfig;
 }

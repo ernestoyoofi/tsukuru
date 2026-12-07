@@ -37,13 +37,42 @@ const validText = (value) =>
 
 const createMetadata = () => structuredClone(defaultMetadata);
 
+export function buildCanonicalUrl(config, path = "/") {
+  const configuredUrl = validText(config?.metadata?.url);
+  if (!configuredUrl) return undefined;
+
+  try {
+    const url = new URL(configuredUrl);
+    const basePath = String(config?.base?.dist || "")
+      .trim()
+      .replace(/\/+$/, "")
+      .replace(/^([^/])/, "/$1");
+    const pagePath = String(path || "/")
+      .replace(/\/+/g, "/")
+      .replace(/^([^/])/, "/$1");
+
+    if (pagePath === "/" && basePath) {
+      return new URL(`${basePath}/`, url.origin).toString();
+    }
+
+    const fullPath = pagePath === "/"
+      ? `${basePath}/`
+      : `${basePath}${pagePath}`;
+    return new URL(fullPath || "/", url.origin).toString();
+  } catch (_error) {
+    return undefined;
+  }
+}
+
 export default async function GenerateMetadata({
   title,
   description,
   image,
+  path_canonical = "/"
 } = {}) {
   const basicMetadata = createMetadata();
-  const usedMetadata = (await loadConfig()).metadata;
+  const usedConfig = await loadConfig();
+  const usedMetadata = usedConfig.metadata;
   {
     // Default Title
     const configuredTitle = validText(usedMetadata?.title?.default);
@@ -68,9 +97,10 @@ export default async function GenerateMetadata({
     const configuredUrl = validText(usedMetadata?.url);
     if (configuredUrl) {
       try {
+        const canonicalUrl = buildCanonicalUrl(usedConfig, path_canonical);
         basicMetadata.metadataBase = new URL(configuredUrl);
-        // basicMetadata.alternates = { canonical: configuredUrl };
-        basicMetadata.openGraph.url = configuredUrl;
+        if (canonicalUrl) basicMetadata.alternates = { canonical: canonicalUrl };
+        basicMetadata.openGraph.url = canonicalUrl || configuredUrl;
       } catch (_er) {
         console.warn("[WARN] Tsukuru metadata URL is invalid and was ignored.");
       }

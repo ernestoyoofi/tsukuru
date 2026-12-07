@@ -11,6 +11,11 @@ export default function Footer({ data = {} }) {
     typeof footerImage === "string" &&
     footerImage.length > 0;
   const showFooterText = footerTitleAs !== "image" || !showFooterImage;
+  const basePath = String(data.assets?.preload_dir || "")
+    .trim()
+    .replace(/\/+$/, "");
+  const llmsUrl = `${basePath}/llms.txt`;
+  const llmsIndexUrl = `${basePath}/llms-index.txt`;
   const footerLinks = [
     data.footer?.link0,
     data.footer?.link1,
@@ -50,15 +55,13 @@ export default function Footer({ data = {} }) {
                     href={item.href}
                     target="_blank"
                     title={item.label}
-                    className="group flex items-center justify-start text-neutral-600 hover:underline hover:text-blue-500 duration-200 py-1"
+                    className="group flex items-center justify-start text-neutral-600 dark:text-neutral-400 hover:underline underline-offset-4 hover:text-black hover:dark:text-white duration-100 py-1"
                   >
-                    <div className="w-4 min-w-4 mr-1 -ml-5 group-hover:ml-0 flex items-center duration-200 pointer-events-none">
-                      <span className="-ml-4 opacity-0 blur-sm group-hover:opacity-100 group-hover:ml-0 group-hover:blur-none duration-300">
-                        <ArrowUpRight />
-                      </span>
-                    </div>
-                    <span className="text-sm group-hover:font-semibold">
+                    <span className="text-sm">
                       {item.label}
+                    </span>
+                    <span className="pl-2 mt-0.5 rotate-45 opacity-0 blur-sm group-hover:rotate-0 group-hover:pl-1 group-hover:opacity-100 group-hover:blur-none duration-200">
+                      <ArrowUpRight width={12}/>
                     </span>
                   </a>
                 </li>
@@ -67,18 +70,24 @@ export default function Footer({ data = {} }) {
           </div>
         ))}
       </div>
-      <div className="w-full bg-neutral-50 p-4 text-center text-[0.8rem] select-none">
-        <p className="text-center text-neutral-600">
-          {`© ${data.footer?.fromyear ?? currentYear}${data.footer?.fromyear < currentYear ? ` - ${currentYear}` : ""}${data.footer?.yourname ? ` ${data.footer?.yourname}` : ""}.`}
-          <a
-            className="ml-1 hover:text-blue-500 hover:underline duration-300"
-            href="https://github.com/ernestoyoofi/tsukuru"
-            target="_blank"
-            rel="noopener"
-          >
-            • Tsukuru Engine
-          </a>
-        </p>
+      <div className="w-full bg-neutral-50 text-[0.8rem] py-2 select-none text-neutral-600">
+        <div className="w-full max-w-7xl m-auto px-6 p-2 gap-2 max-sm:flex-col flex items-center justify-between">
+          <div className="w-full sm:w-[150px] flex gap-4">
+            <a href={llmsUrl} className="text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100">llms.txt</a>
+            <a href={llmsIndexUrl} className="text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100">llms-index.txt</a>
+          </div>
+          <p className="w-full sm:w-[calc(100%-150px)] sm:text-right">
+            {`© ${data.footer?.fromyear ?? currentYear}${data.footer?.fromyear < currentYear ? ` - ${currentYear}` : ""}${data.footer?.yourname ? ` ${data.footer?.yourname}` : ""}. • `}
+            <a
+              className="ml-1 text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100"
+              href="https://github.com/ernestoyoofi/tsukuru"
+              target="_blank"
+              rel="noopener"
+            >
+              Tsukuru Engine
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -79,7 +79,7 @@
 
 export const TsukuruConfig = {
   base: {
-    dist: undefined, // The default is "/", all pages will be indexed under "/", but if you want to use a custom path—for example, "/blog" you can still do so.
+    dist: undefined, // The default is "", all pages will be indexed under "/", but if you want to use a custom path—for example, "/blog" you can still do so, learn more: https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath.
     showauthor: false, // By default, author not show in card article
     maintenance: false, // Force all content rendered in the layout to be processed by Maintenance.jsx
     shortcode: true, // Enable shortlink like 'https://example.com/this-is-my-blog' to 'https://example.com/c/7b37d4c6cf0e' if metadata on mdx set 'codelink'
@@ -138,12 +138,12 @@ export const TsukuruConfig = {
     },
   },
   footer: {
-    yourname: "@ernestoyoofi <costum for footer>", // Name or attribution displayed in the copyright notice.
+    yourname: "@ernestoyoofi <custom for footer>", // Name or attribution displayed in the copyright notice.
     fromyear: 2026, // Starting year displayed in the copyright notice.
     title_as: "image", // Footer title format: 'text', 'image', or 'both'.
-    title: "Tsukuru <costum for footer>", // Footer title, defaults to metadata.title.default.
+    title: "Tsukuru <custom for footer>", // Footer title, defaults to metadata.title.default.
     description:
-      "A highly customizable, aesthetic MDX blog template built with Next.js. <costum for footer>", // Footer description, defaults to metadata.description.
+      "A highly customizable, aesthetic MDX blog template built with Next.js. <custom for footer>", // Footer description, defaults to metadata.description.
     link0: {
       label: "Other", // Heading for the first link column.
       list: [
