@@ -27,17 +27,18 @@ export async function GET(_request, { params }) {
   }
 
   const config = await loadConfig();
-  const canonical = buildCanonicalUrl(config, `/category/${slug}`);
+  const baseUrl = buildCanonicalUrl(config, "/") || "";
+  const indexUrl = buildCanonicalUrl(config, "/llms-index.txt");
   const articleLinks = articles
     .map((article) => {
       const articleUrl = buildCanonicalUrl(config, `/${article.slug}`);
       const markdownUrl = buildCanonicalUrl(config, `/${article.slug}/file.md`);
-      return `# ${article.title}\n- **URL:** ${articleUrl}\n- **Markdown:** ${markdownUrl}\n- **Description:** ${article.description}`;
+      return `- [${article.title}](${markdownUrl}): ${article.description} ([HTML](${articleUrl}))`;
     })
-    .join("\n\n");
+    .join("\n");
 
   return new NextResponse(
-    `# Category: ${slug}\n\nURL: ${canonical}\n\n${articleLinks}\n`,
+    `# Category: ${slug}\n\n> Articles in the ${slug} category.\n\nBase URL: ${baseUrl}\n\nFull index: [llms-index.txt](${indexUrl})\n\n## Posts\n\n${articleLinks}\n`,
     {
       status: 200,
       headers: { "Content-Type": "text/markdown; charset=utf-8" },
