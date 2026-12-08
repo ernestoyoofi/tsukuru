@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@gravity-ui/icons";
+import { ArrowRight } from "@gravity-ui/icons";
 import Image from "next/image";
 
 export default function Footer({ data = {} }) {
@@ -60,8 +60,8 @@ export default function Footer({ data = {} }) {
                     <span className="text-sm">
                       {item.label}
                     </span>
-                    <span className="pl-2 mt-0.5 rotate-45 opacity-0 blur-sm group-hover:rotate-0 group-hover:pl-1 group-hover:opacity-100 group-hover:blur-none duration-200">
-                      <ArrowUpRight width={12}/>
+                    <span className="mt-0.5 -ml-1 blur-xs opacity-0 rotate-45 group-hover:ml-1 group-hover:blur-none group-hover:opacity-100 group-hover:-rotate-45 duration-200">
+                      <ArrowRight width={12}/>
                     </span>
                   </a>
                 </li>
