@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import ReadingArticle from "@/components/section/ReadingArticle";
 import loadConfig from "@/lib/load-config";
-import GenerateMetadata from "@/lib/metadata";
+import GenerateMetadata, { buildCanonicalUrl } from "@/lib/metadata";
 import {
   Fn_GetContentArticles,
   Fn_GetListArticleCard,
@@ -22,7 +22,8 @@ export default async function Page_ReadArticle({ params }) {
   // Not found
   if (!readInfo) notFound();
 
-  const configComments = (await loadConfig()).giscus;
+  const config = await loadConfig();
+  const configComments = config.giscus;
   const articleList = await Fn_GetListArticleCard({ limit: 11 });
   const categoriesList = await Fn_GetListCategories();
   const filteringArticleList = articleList.filter((a) => a.slug !== slug);
@@ -31,6 +32,9 @@ export default async function Page_ReadArticle({ params }) {
       categories: categoriesList.slice(0, 10),
       list_top_posts: filteringArticleList.slice(0, 3),
     },
+    slug,
+    articleUrl: buildCanonicalUrl(config, `/${slug}`),
+    markdownUrl: buildCanonicalUrl(config, `/${slug}/file.md`),
     metadata: readInfo.metadata,
     content: readInfo.content,
     giscus: configComments,

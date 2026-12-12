@@ -11,8 +11,18 @@ export default async function Page_ListArticle_ByCategory({ params }) {
     filter_by: "category",
     filter_value: String(slug),
   });
+  const categories = await Fn_GetListCategories();
 
-  return <ListArticle data={getLists} tag="category" heading={String(slug)} />;
+  return (
+    <ListArticle
+      data={getLists}
+      categories={categories}
+      activeCategory={String(slug)}
+      tag="category"
+      heading={String(slug)}
+      nongrid={true}
+    />
+  );
 }
 
 export async function generateMetadata({ params }) {

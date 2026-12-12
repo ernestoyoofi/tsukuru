@@ -84,7 +84,7 @@ export default function Footer({ data = {} }) {
               target="_blank"
               rel="noopener"
             >
-              Tsukuru Engine
+              Powered by Tsukuru
             </a>
           </p>
         </div>

@@ -7,6 +7,7 @@ export async function GET() {
   const articles = await Fn_GetListArticleCard({ disabled_padpage: true });
   return NextResponse.json({
     posts: (articles || []).map(a => ({
+      image: a.image,
       title: a.title,
       description: a.description,
       category: a.category,

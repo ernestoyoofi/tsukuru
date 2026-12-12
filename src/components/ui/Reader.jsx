@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import loadConfig from "@/lib/load-config";
 
 const linkClassName =
-  "font-medium text-sky-600 underline decoration-sky-300 underline-offset-4 hover:text-sky-700";
+  "underline decoration-neutral-400 dark:decoration-neutral-700 underline-offset-4";
 
 function isInternalLink(href, siteUrl) {
   if (typeof href !== "string") return false;

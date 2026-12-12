@@ -288,7 +288,7 @@ export default function Header({ data = {} }) {
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.15 }}
                     className={cn(
-                      "w-full border-dashed border-neutral-300 hover:text-blue-600 duration-300",
+                      "w-full border-dashed border-neutral-300 dark:border-neutral-700 hover:text-blue-600 duration-300",
                       key === 0 ? "" : "mt-1 pt-1 border-t",
                     )}
                     onPointerUp={() => {
