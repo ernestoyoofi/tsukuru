@@ -48,76 +48,79 @@ export async function MdxToMarkdown(str) {
       .filter((line) => line.trim())
       .map((line) => (line.match(/^\s*/) || [""])[0].length);
     const commonIndent = indents.length ? Math.min(...indents) : 0;
-    return lines.map((line) => line.slice(commonIndent)).join("\n").trim();
+    return lines
+      .map((line) => line.slice(commonIndent))
+      .join("\n")
+      .trim();
   };
 
   let converted = source;
 
   converted = converted.replace(
-        /<Callout\b([^>]*)>([\s\S]*?)<\/Callout>/gi,
-        (_match, attributes, children) => {
-          const title = attributeValue(attributes, "title")?.trim();
-          const content = children.trim().replace(/^/gm, "> ");
-          return title
-            ? `> **${title}**\n>\n${content}`
-            : content;
-        },
-      );
+    /<Callout\b([^>]*)>([\s\S]*?)<\/Callout>/gi,
+    (_match, attributes, children) => {
+      const title = attributeValue(attributes, "title")?.trim();
+      const content = children.trim().replace(/^/gm, "> ");
+      return title ? `> **${title}**\n>\n${content}` : content;
+    },
+  );
 
-      converted = converted.replace(
-        /<Badge\b([^>]*)>([\s\S]*?)<\/Badge>/gi,
-        (_match, _attributes, children) => `**${children.trim()}**`,
-      );
+  converted = converted.replace(
+    /<Badge\b([^>]*)>([\s\S]*?)<\/Badge>/gi,
+    (_match, _attributes, children) => `**${children.trim()}**`,
+  );
 
-      converted = converted.replace(
-        /<Tabs\b[^>]*>([\s\S]*?)<\/Tabs>/gi,
-        (_match, children) => {
-          const tabs = [...children.matchAll(/<Tab\b([^>]*)>([\s\S]*?)<\/Tab>/gi)]
-            .map((tab) => {
-              const label = attributeValue(tab[1], "label")?.trim() || "Tab";
-              const content = dedent(tab[2]);
-              return `### ${label}\n\n${content}`;
-            });
-          return tabs.join("\n\n");
-        },
-      );
+  converted = converted.replace(
+    /<Tabs\b[^>]*>([\s\S]*?)<\/Tabs>/gi,
+    (_match, children) => {
+      const tabs = [
+        ...children.matchAll(/<Tab\b([^>]*)>([\s\S]*?)<\/Tab>/gi),
+      ].map((tab) => {
+        const label = attributeValue(tab[1], "label")?.trim() || "Tab";
+        const content = dedent(tab[2]);
+        return `### ${label}\n\n${content}`;
+      });
+      return tabs.join("\n\n");
+    },
+  );
 
-      converted = converted.replace(
-        /<Accordions\b[^>]*>([\s\S]*?)<\/Accordions>/gi,
-        (_match, children) => {
-          const items = [...children.matchAll(/<Accordion\b([^>]*)>([\s\S]*?)<\/Accordion>/gi)]
-            .map((accordion) => {
-              const title = attributeValue(accordion[1], "title")?.trim() || "Details";
-              const content = dedent(accordion[2]).replace(/^[ \t]{4}/gm, "");
-              return `**${title}**\n\n${content}`;
-            });
-          return items.join("\n\n");
-        },
-      );
+  converted = converted.replace(
+    /<Accordions\b[^>]*>([\s\S]*?)<\/Accordions>/gi,
+    (_match, children) => {
+      const items = [
+        ...children.matchAll(/<Accordion\b([^>]*)>([\s\S]*?)<\/Accordion>/gi),
+      ].map((accordion) => {
+        const title =
+          attributeValue(accordion[1], "title")?.trim() || "Details";
+        const content = dedent(accordion[2]).replace(/^[ \t]{4}/gm, "");
+        return `**${title}**\n\n${content}`;
+      });
+      return items.join("\n\n");
+    },
+  );
 
-      converted = converted.replace(
-        /<Mermaid\b([^\n]*?)\/\s*>/gi,
-        (_match, attributes) => {
-          const chart = attributeValue(attributes, "chart")?.trim();
-          return chart ? `\`\`\`mermaid\n${chart}\n\`\`\`` : "";
-        },
-      );
+  converted = converted.replace(
+    /<Mermaid\b([^\n]*?)\/\s*>/gi,
+    (_match, attributes) => {
+      const chart = attributeValue(attributes, "chart")?.trim();
+      return chart ? `\`\`\`mermaid\n${chart}\n\`\`\`` : "";
+    },
+  );
 
-      converted = converted.replace(
-        /<Mermaid\b([^>]*)>([\s\S]*?)<\/Mermaid>/gi,
-        (_match, attributes, children) => {
-          const chart = attributeValue(attributes, "chart")?.trim() || children.trim();
-          return chart ? `\`\`\`mermaid\n${chart}\n\`\`\`` : "";
-        },
-      );
+  converted = converted.replace(
+    /<Mermaid\b([^>]*)>([\s\S]*?)<\/Mermaid>/gi,
+    (_match, attributes, children) => {
+      const chart =
+        attributeValue(attributes, "chart")?.trim() || children.trim();
+      return chart ? `\`\`\`mermaid\n${chart}\n\`\`\`` : "";
+    },
+  );
 
   converted = converted.replace(
     /<(?:Iframe|iframe)\b([^>]*?)\s*\/?>/gis,
     (_match, attributes) => {
       const src = attributeValue(attributes, "src");
-      return src
-        ? `[Embedding content](${src})`
-        : "[Embedding content]()";
+      return src ? `[Embedding content](${src})` : "[Embedding content]()";
     },
   );
 
@@ -196,8 +199,7 @@ export default async function ContentParser(strFileMDX = "", fileName = "") {
 
   const errors = [];
 
-  const image =
-    typeof data.image === "string" ? data.image.trim() : data.image;
+  const image = typeof data.image === "string" ? data.image.trim() : data.image;
   if (image !== undefined && image !== null && image !== "") {
     const imgErr = validateRequiredString(image, "image", 3);
     if (imgErr) errors.push(imgErr);
@@ -296,7 +298,9 @@ export default async function ContentParser(strFileMDX = "", fileName = "") {
     if (typeof data.update === "string" && isValidDate(data.update)) {
       meta.update = data.update;
     } else {
-      errors.push("update: must be a valid date string (ISO/timestamp/date format)");
+      errors.push(
+        "update: must be a valid date string (ISO/timestamp/date format)",
+      );
     }
   }
 

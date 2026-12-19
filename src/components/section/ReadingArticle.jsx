@@ -6,6 +6,7 @@ import CardPost from "../ui/CardPost";
 import CategoryItem from "../ui/CategoryItem";
 import Comment from "../ui/Comment";
 import Reader from "../ui/Reader";
+import TableOfContents from "../ui/TableOfContents";
 import ThumbnailPost from "../ui/ThumbnailPost";
 
 export default function ReadingArticle({ data = {} }) {
@@ -70,45 +71,49 @@ export default function ReadingArticle({ data = {} }) {
             url={data?.metadata?.image || ""}
             priority
           />
-        <div className="my-5 border-b border-dashed border-neutral-300" />
-        <Reader content={data?.content || ""} />
-        <div className="mt-9 mb-4 border-b border-dashed border-neutral-300" />
-        <Comment data={data?.giscus || {}} />
-      </div>
-      <div className="self-start sticky top-16.5 left-0 w-full xl:h-[calc(100dvh-80px)] xl:w-97.5 xl:border-dashed xl:pl-3 py-3 overflow-y-auto overflow-x-hidden">
-        <h4 className="font-semibold my-2">
-          <span className="mr-1 font-bold text-neutral-600 dark:text-neutral-400 underline">
-            #
-          </span>
-          Latest Posts
-        </h4>
-        <div className="w-full">
-          {data?.recommend?.list_top_posts?.map((data) => (
-            <div
-              className="w-full"
-              key={data.slug}
-            >
-              <CardPost
-                data={data}
-                forcestyle="no_image_cover"
-                titleclass="text-sm mb-1.5"
-                descriptionclass="text-sm"
-              />
-            </div>
-          ))}
+          <TableOfContents
+            className="my-5 rounded-md border border-neutral-300 px-3 py-2 dark:border-neutral-700 xl:hidden"
+            mobile
+          />
+          <div className="my-5 border-b border-dashed border-neutral-300" />
+          <div data-article-content>
+            <Reader content={data?.content || ""} />
+          </div>
+          <div className="mt-9 mb-4 border-b border-dashed border-neutral-300" />
+          <Comment data={data?.giscus || {}} />
         </div>
-        <h4 className="font-semibold my-2">
-          <span className="mr-1 font-bold text-neutral-600 dark:text-neutral-400 underline">
-            #
-          </span>
-          Categories
-        </h4>
-        <div className="w-full">
-          {data?.recommend?.categories?.map((items) => (
-            <CategoryItem {...items} key={items.name} />
-          ))}
+        <div className="self-start sticky top-16.5 left-0 w-full xl:h-[calc(100dvh-80px)] xl:w-97.5 xl:border-dashed xl:pl-3 py-3 overflow-y-auto overflow-x-hidden">
+          <TableOfContents className="mb-2 hidden xl:block" />
+          <h4 className="font-semibold my-2">
+            <span className="mr-1 font-bold text-neutral-600 dark:text-neutral-400 underline">
+              #
+            </span>
+            Latest Posts
+          </h4>
+          <div className="w-full">
+            {data?.recommend?.list_top_posts?.map((data) => (
+              <div className="w-full" key={data.slug}>
+                <CardPost
+                  data={data}
+                  forcestyle="no_image_cover"
+                  titleclass="text-sm mb-1.5"
+                  descriptionclass="text-sm"
+                />
+              </div>
+            ))}
+          </div>
+          <h4 className="font-semibold my-2">
+            <span className="mr-1 font-bold text-neutral-600 dark:text-neutral-400 underline">
+              #
+            </span>
+            Categories
+          </h4>
+          <div className="w-full">
+            {data?.recommend?.categories?.map((items) => (
+              <CategoryItem {...items} key={items.name} />
+            ))}
+          </div>
         </div>
-      </div>
       </div>
     </div>
   );

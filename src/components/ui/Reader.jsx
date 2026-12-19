@@ -57,6 +57,7 @@ function rehypeHeadingData() {
         slugCounts.set(baseSlug, suffix + 1);
         usedSlugs.add(uniqueSlug);
         node.properties ||= {};
+        node.properties.id = uniqueSlug;
         node.properties[`data-markdowncontent-header-${node.tagName}`] =
           uniqueSlug;
       }
@@ -76,14 +77,23 @@ const baseComponents = {
     />
   ),
   h2: (props) => (
-    <h2 className="mt-8 pb-2 text-2xl font-bold tracking-tight" {...props} />
+    <h2
+      className="mt-8 scroll-mt-24 pb-2 text-2xl font-bold tracking-tight"
+      {...props}
+    />
   ),
-  h3: (props) => <h3 className="mt-6 text-xl font-semibold" {...props} />,
-  h4: (props) => <h4 className="mt-5 text-lg font-semibold" {...props} />,
-  h5: (props) => <h5 className="mt-4 text-base font-semibold" {...props} />,
+  h3: (props) => (
+    <h3 className="mt-6 scroll-mt-24 text-xl font-semibold" {...props} />
+  ),
+  h4: (props) => (
+    <h4 className="mt-5 scroll-mt-24 text-lg font-semibold" {...props} />
+  ),
+  h5: (props) => (
+    <h5 className="mt-4 scroll-mt-24 text-base font-semibold" {...props} />
+  ),
   h6: (props) => (
     <h6
-      className="mt-4 text-sm font-semibold uppercase tracking-wide text-zinc-500"
+      className="mt-4 scroll-mt-24 text-sm font-semibold uppercase tracking-wide text-zinc-500"
       {...props}
     />
   ),

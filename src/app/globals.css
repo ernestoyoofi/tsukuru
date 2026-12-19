@@ -32,6 +32,10 @@
   --color-zinc-950: #ffffff;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 ::view-transition-group(root) {
   animation-duration: 1400ms;
 }
@@ -59,6 +63,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   ::view-transition-group(root),
   ::view-transition-new(root) {
     animation-duration: 0.01ms;

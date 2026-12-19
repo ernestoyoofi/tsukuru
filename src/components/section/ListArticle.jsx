@@ -19,15 +19,8 @@ export default function ListArticle({
     : categories;
 
   return (
-    <div
-      className={cn("w-full max-w-7xl m-auto", nongrid && "px-6")}
-    >
-      <div
-        className={cn(
-          "w-full py-4 capitalize",
-          !nongrid && "px-6",
-        )}
-      >
+    <div className={cn("w-full max-w-7xl m-auto", nongrid && "px-6")}>
+      <div className={cn("w-full py-4 capitalize", !nongrid && "px-6")}>
         {String(tag || "")?.trim() && (
           <span className="w-full block mb-1 uppercase font-mono text-[0.7rem] text-neutral-600">
             {String(tag)}
@@ -45,9 +38,7 @@ export default function ListArticle({
         )}
       >
         <div className={nongrid ? "w-full xl:w-[calc(100%-400px)]" : "w-full"}>
-          <div
-            className={cn("w-full flex flex-wrap", !nongrid && "px-2")}
-          >
+          <div className={cn("w-full flex flex-wrap", !nongrid && "px-2")}>
             {data?.map((items, i) => (
               <div
                 key={`${items.slug}-${i}`}

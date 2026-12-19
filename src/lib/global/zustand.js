@@ -3,8 +3,6 @@ import { toast } from "sonner";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-const globalPath = `/minisearch-feature/indexing.json`;
-
 export const useThemeStore = create(
   persist(
     (set) => ({
@@ -42,10 +40,14 @@ export const useSearchMinisearchData = create((set) => ({
   error_msg: null,
   status_fetch: "idle",
 
-  fetchDataIndexing: async () => {
+  fetchDataIndexing: async (baseDist = "") => {
     set({ status_fetch: "working", error_msg: null });
     try {
-      const getdataIndexing = await fetch(`${globalPath}?t=${Date.now()}`, {
+      const basePath = String(baseDist || "")
+        .trim()
+        .replace(/^\/+|\/+$/g, "");
+      const indexingPath = `/${basePath ? `${basePath}/` : ""}minisearch-feature/indexing.json`;
+      const getdataIndexing = await fetch(`${indexingPath}?t=${Date.now()}`, {
         cache: "force-cache",
         redirect: "follow",
       });

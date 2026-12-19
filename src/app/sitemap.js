@@ -34,7 +34,7 @@ export default async function sitemap() {
       priority: 0.6,
     };
   });
-  
+
   const listArticleXML = listArticle.map((items) => ({
     url: buildCanonicalUrl(loadconfig, `/${items.slug}`),
     lastModified: new Date(items.update || items.date),

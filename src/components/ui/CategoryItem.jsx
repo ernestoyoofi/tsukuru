@@ -20,7 +20,10 @@ export default function CategoryItem({ name = "", count = 0 }) {
         <span className="font-mono text-sm group-hover:underline underline-offset-4 duration-100">
           {nameSlug}
         </span>
-        <ArrowRight className="-ml-1 blur-xs opacity-0 rotate-45 group-hover:ml-1 group-hover:blur-none group-hover:opacity-100 group-hover:-rotate-45 duration-200" width={12}/>
+        <ArrowRight
+          className="-ml-1 blur-xs opacity-0 rotate-45 group-hover:ml-1 group-hover:blur-none group-hover:opacity-100 group-hover:-rotate-45 duration-200"
+          width={12}
+        />
       </div>
       <div className="flex items-center text-[0.8rem]">
         <span
@@ -30,7 +33,7 @@ export default function CategoryItem({ name = "", count = 0 }) {
           {countLabel}
           <span className="w-0 group-hover:w-full inline-flex items-center group-hover:ml-1.5 text-nowrap overflow-hidden">
             {countNumber === 1 ? "Post" : "Posts"}
-            <Tray width={10} height={10} className="ml-1"/>
+            <Tray width={10} height={10} className="ml-1" />
           </span>
         </span>
       </div>

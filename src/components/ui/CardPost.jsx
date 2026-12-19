@@ -102,7 +102,11 @@ export default function CardPost({
               className="flex items-center"
               title={data?.reading_time?.text || "Not A Time Format"}
             >
-              <HourglassEnd width={13} height={13} className="rotate-6 shrink-0" />
+              <HourglassEnd
+                width={13}
+                height={13}
+                className="rotate-6 shrink-0"
+              />
               <span className="ml-1.5 whitespace-nowrap">
                 {data?.reading_time?.text || "NaTF"}
               </span>

@@ -16,7 +16,11 @@ import {
   Sparkles,
 } from "@gravity-ui/icons";
 
-export default function AskAI({ articleUrl = "", markdownUrl = "", title = "" }) {
+export default function AskAI({
+  articleUrl = "",
+  markdownUrl = "",
+  title = "",
+}) {
   const [open, setOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState("idle");
   const menuRef = useRef(null);
@@ -129,7 +133,9 @@ export default function AskAI({ articleUrl = "", markdownUrl = "", title = "" })
             role="menu"
             initial={reduceMotion ? false : { opacity: 0, y: -4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98 }}
+            exit={
+              reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98 }
+            }
             transition={{ duration: reduceMotion ? 0 : 0.14, ease: "easeOut" }}
             className="absolute left-0 top-[calc(100%+6px)] z-30 w-56 origin-top-left rounded-md border border-neutral-200 bg-white p-1 shadow-lg dark:border-neutral-700 dark:bg-neutral-900"
           >

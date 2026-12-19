@@ -34,8 +34,8 @@ export default function Header({ data = {} }) {
   }, [status_fetch]);
 
   useEffect(() => {
-    fetchDataIndexing();
-  }, [fetchDataIndexing]);
+    fetchDataIndexing(data?.assets?.preload_dir);
+  }, [fetchDataIndexing, data?.assets?.preload_dir]);
 
   useEffect(() => {
     const content = searchResultsRef.current;

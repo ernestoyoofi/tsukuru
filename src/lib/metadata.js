@@ -55,9 +55,8 @@ export function buildCanonicalUrl(config, path = "/") {
       return new URL(`${basePath}/`, url.origin).toString();
     }
 
-    const fullPath = pagePath === "/"
-      ? `${basePath}/`
-      : `${basePath}${pagePath}`;
+    const fullPath =
+      pagePath === "/" ? `${basePath}/` : `${basePath}${pagePath}`;
     return new URL(fullPath || "/", url.origin).toString();
   } catch (_error) {
     return undefined;
@@ -68,7 +67,7 @@ export default async function GenerateMetadata({
   title,
   description,
   image,
-  path_canonical = "/"
+  path_canonical = "/",
 } = {}) {
   const basicMetadata = createMetadata();
   const usedConfig = await loadConfig();
@@ -99,7 +98,8 @@ export default async function GenerateMetadata({
       try {
         const canonicalUrl = buildCanonicalUrl(usedConfig, path_canonical);
         basicMetadata.metadataBase = new URL(configuredUrl);
-        if (canonicalUrl) basicMetadata.alternates = { canonical: canonicalUrl };
+        if (canonicalUrl)
+          basicMetadata.alternates = { canonical: canonicalUrl };
         basicMetadata.openGraph.url = canonicalUrl || configuredUrl;
       } catch (_er) {
         console.warn("[WARN] Tsukuru metadata URL is invalid and was ignored.");

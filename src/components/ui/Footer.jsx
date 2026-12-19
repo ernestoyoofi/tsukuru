@@ -57,11 +57,9 @@ export default function Footer({ data = {} }) {
                     title={item.label}
                     className="group flex items-center justify-start text-neutral-600 dark:text-neutral-400 hover:underline underline-offset-4 hover:text-black hover:dark:text-white duration-100 py-1"
                   >
-                    <span className="text-sm">
-                      {item.label}
-                    </span>
+                    <span className="text-sm">{item.label}</span>
                     <span className="mt-0.5 -ml-1 blur-xs opacity-0 rotate-45 group-hover:ml-1 group-hover:blur-none group-hover:opacity-100 group-hover:-rotate-45 duration-200">
-                      <ArrowRight width={12}/>
+                      <ArrowRight width={12} />
                     </span>
                   </a>
                 </li>
@@ -73,8 +71,18 @@ export default function Footer({ data = {} }) {
       <div className="w-full bg-neutral-50 text-[0.8rem] py-2 select-none text-neutral-600">
         <div className="w-full max-w-7xl m-auto px-6 p-2 gap-2 max-sm:flex-col flex items-center justify-between">
           <div className="w-full sm:w-[150px] flex gap-4">
-            <a href={llmsUrl} className="text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100">llms.txt</a>
-            <a href={llmsIndexUrl} className="text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100">llms-index.txt</a>
+            <a
+              href={llmsUrl}
+              className="text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100"
+            >
+              llms.txt
+            </a>
+            <a
+              href={llmsIndexUrl}
+              className="text-neutral-600 hover:text-black dark:hover:text-white hover:underline underline-offset-4 duration-100"
+            >
+              llms-index.txt
+            </a>
           </div>
           <p className="w-full sm:w-[calc(100%-150px)] sm:text-right">
             {`© ${data.footer?.fromyear ?? currentYear}${data.footer?.fromyear < currentYear ? ` - ${currentYear}` : ""}${data.footer?.yourname ? ` ${data.footer?.yourname}` : ""}. • `}

@@ -1,6 +1,33 @@
 # Changelog
 
-All notable changes from Tsukuru `1.0.0` through `1.0.7` are documented here.
+All notable changes from Tsukuru `1.0.0` through `1.1.0` are documented here.
+
+## [1.1.0] - 2026-12-20
+
+### Added
+
+- Added a responsive table of contents to article pages, below the thumbnail on mobile and above the latest posts in the desktop sidebar.
+- Added a floating back-to-top button after scrolling more than 80 pixels.
+
+### Changed
+
+- Changed the mobile table of contents to show three headings initially, with a compact bordered and backgrounded toggle.
+- Changed the desktop table of contents to show six headings initially and move closer to the latest-posts section.
+- Changed table-of-contents expand and collapse transitions to use smooth spring height animation and reduced-motion support.
+- Changed the back-to-top control to use a light appearance in light mode and a dark appearance with a neutral border in dark mode.
+
+### Fixed
+
+- Fixed search indexing requests when `base.dist` is configured by including the base path in the request URL.
+- Fixed duplicate heading anchors and stable table-of-contents collapse behavior.
+
+### Notes
+
+- The table of contents follows article headings from `##` through `######`, with nested levels indented; mobile shows three items initially and desktop shows six.
+- Both table-of-contents lists can expand and collapse when more headings are available.
+- Duplicate heading titles receive unique anchor IDs, so each table-of-contents link targets the correct heading.
+- Existing article content requires no changes; heading IDs are generated from heading text.
+- Search indexing continues to use `/minisearch-feature/indexing.json` when `base.dist` is unset.
 
 ## [1.0.7] - 2026-12-12
 

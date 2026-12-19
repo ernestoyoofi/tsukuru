@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import BackToTop from "@/components/ui/BackToTop";
 import { useThemeStore } from "@/lib/global/zustand";
 
 export default function GlobalRootClient({ children }) {
@@ -10,5 +11,10 @@ export default function GlobalRootClient({ children }) {
     });
   }, []);
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <BackToTop />
+    </>
+  );
 }
