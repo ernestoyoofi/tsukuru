@@ -32,6 +32,7 @@ The command is `tsukuru`.
 tsukuru init first_article
 cd first_article
 tsukuru serve
+  tsukuru show
 tsukuru validate
 tsukuru publish
 ```
@@ -57,7 +58,7 @@ tsukuru --init --name first_article
 - If the name is omitted in an interactive terminal, the CLI asks for it.
 - Use `--force` to allow a non-empty target directory.
 
-### `tsukuru serve [dir]`
+### `tsukuru serve [dir]` (alias: `tsukuru show [dir]`)
 
 Aliases: `preview`, `look`.
 

@@ -200,7 +200,16 @@ export async function ensureRuntime({ templateDir, repo, branch, install }) {
     runInstall(preferred, runtimeDir);
   } catch (error) {
     if (preferred.name === "bun") {
-      log.warn("bun install failed; retrying with npm…");
+      const npmProbe = spawnSync("npm", ["--version"], { stdio: "ignore" });
+      if (npmProbe.error || npmProbe.status !== 0) {
+        await remove(nodeModules);
+        throw new Error(
+          "bun install failed and npm is not available as a fallback. " +
+            "This machine appears to have Bun without Node.js/npm; " +
+            "fix the Bun install error above and try again.",
+        );
+      }
+      log.warn("bun install failed; retrying with npm...");
       await remove(nodeModules);
       runInstall(
         {

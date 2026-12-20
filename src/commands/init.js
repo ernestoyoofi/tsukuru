@@ -17,10 +17,21 @@ import {
   remove,
 } from "../lib/fs.js";
 import { sessionPath } from "../lib/platform.js";
-import { canPrompt, promptText } from "../lib/prompt.js";
+import { canPrompt, promptText, promptYesNo } from "../lib/prompt.js";
 import { log, color } from "../lib/log.js";
 
-const PROJECT_NAME_PATTERN = /^[A-Za-z0-9_.]+$/;
+const PROJECT_NAME_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+// AI agent instruction files shipped in the structure template. Kept or
+// removed together, depending on the answer at the end of init.
+export const AI_AGENT_FILES = [
+  "AGENT.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "GEMINI.md",
+  "opencode.json",
+  ".codex",
+];
 const WINDOWS_RESERVED =
   /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
 
@@ -30,10 +41,10 @@ export function validateProjectName(name) {
     return "Project name cannot be '.' or '..'.";
   }
   if (!PROJECT_NAME_PATTERN.test(name)) {
-    return "Use only A-Z, a-z, 0-9, underscore (_), and dot (.). No spaces or other symbols.";
+    return "Use only A-Z, a-z, 0-9, underscore (_), and hyphen (-). No spaces, dots, or other symbols.";
   }
-  if (name.endsWith(".")) {
-    return "Project name cannot end with a dot.";
+  if (name.startsWith("-") || name.endsWith("-")) {
+    return "Project name cannot start or end with a hyphen (-).";
   }
   if (WINDOWS_RESERVED.test(name)) {
     return `"${name}" is a reserved name on Windows. Choose another name.`;
@@ -63,7 +74,7 @@ export async function initCommand(options) {
     }
 
     log.info(
-      "Project name is required. Use only letters, numbers, underscore (_), and dot (.).",
+      "Project name is required. Use only letters, numbers, underscore (_), and hyphen (-).",
     );
     options.name = await promptText("Project name", {
       validate: validateProjectName,
@@ -120,6 +131,23 @@ export async function initCommand(options) {
     throw new Error("Could not create the project structure.");
   }
 
+  // Ask before init finishes whether to keep the AI agent instruction
+  // files (AGENT.md and friends). Default is no, matching "(y/N)".
+  // --with-agent-files / --without-agent-files skip the prompt.
+  const keepAgentFiles =
+    options.agentFiles !== null && options.agentFiles !== undefined
+      ? options.agentFiles
+      : await promptYesNo(
+          "The init script includes an AGENT.md file for AI agents. Do you need it?",
+        );
+
+  if (!keepAgentFiles) {
+    for (const file of AI_AGENT_FILES) {
+      await remove(path.join(target, file));
+    }
+    log.info("Removed the AI agent instruction files (AGENT.md and related files).");
+  }
+
   let initializedGit = false;
   if (hasGit()) {
     if (!(await pathExists(path.join(target, ".git")))) {
@@ -135,6 +163,9 @@ export async function initCommand(options) {
   log.out(`  ${color.dim("posts/")}            your articles (*.mdx)`);
   log.out(`  ${color.dim("public/")}           images, icons, CNAME`);
   log.out(`  ${color.dim("tsukuru.config.js")}  site configuration`);
+  if (keepAgentFiles) {
+    log.out(`  ${color.dim("AGENT.md")}          instructions for AI agents`);
+  }
   if (initializedGit) {
     log.out(`  ${color.dim(".git/")}             initialized repository (branch: main)`);
   }
@@ -144,7 +175,7 @@ export async function initCommand(options) {
   if (relative && !relative.startsWith("..") && relative !== "") {
     log.out(`  cd ${relative}`);
   }
-  log.out("  tsukuru serve       # preview the site");
+  log.out("  tsukuru serve       # preview the site (alias: tsukuru show)");
   log.out("  tsukuru validate    # check post metadata");
   log.out("  tsukuru publish     # commit and push to your repository");
 }

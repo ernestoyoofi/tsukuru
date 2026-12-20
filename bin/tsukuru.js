@@ -1,4 +1,5 @@
-#!/usr/bin/env node
+#!/bin/sh
+// 2>/dev/null; if [ "$TSUKURU_RUNTIME" != "node" ] && command -v bun >/dev/null 2>&1; then exec bun "$0" "$@"; elif command -v node >/dev/null 2>&1; then exec node "$0" "$@"; else exec bun "$0" "$@"; fi
 
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";

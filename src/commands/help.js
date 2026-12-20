@@ -6,21 +6,22 @@ export function printVersion() {
 
 export function printHelp() {
   console.log(`
-Tsukuru CLI ${VERSION} — initialize, preview, publish, and validate Tsukuru blogs.
+Tsukuru CLI ${VERSION} - initialize, preview, publish, and validate Tsukuru blogs.
 
 Usage
   tsukuru <command> [options]
   tsukuru --init --name <name>
 
 Runtime
-  Bun is preferred. When Bun is installed, the CLI relaunches itself with Bun,
-  and Bun is also used for dependency installation and the Next.js dev server.
-  Set TSUKURU_RUNTIME=node to force Node.js.
+  Bun is preferred but not required. When Bun is installed, the CLI relaunches
+  itself with Bun, and Bun is also used for dependency installation and the
+  Next.js dev server. The CLI runs with only Bun (no Node.js) or only Node.js
+  (no Bun). Set TSUKURU_RUNTIME=node to force Node.js.
 
 Commands
   init <name>         Create a project from the content structure branch
                       (posts/, public/, tsukuru.config.js, GitHub workflow).
-                      Project names allow A-Z, a-z, 0-9, underscore, and dot.
+                      Project names allow A-Z, a-z, 0-9, underscore (_), and hyphen (-).
                       If the name is omitted, an interactive prompt asks for it.
   serve [dir]         Run the Next.js template in a temporary workspace with
                       your posts/, public/, and tsukuru.config.js layered in.
@@ -38,7 +39,7 @@ Commands
 
 Aliases
   create, new         init
-  preview, look       serve
+  preview, look, show serve
   template, tpl       template-preview
   test, check         validate
   push                publish
@@ -70,6 +71,10 @@ Options
                              Default: OS temp directory. "home" uses
                              ~/.tsukuru/preview. With the config command,
                              saves the value permanently.
+      --with-agent-files     init: keep AGENT.md and related AI agent files
+                             without prompting.
+      --without-agent-files  init: remove AGENT.md and related AI agent files
+                             without prompting.
       --force                init: allow a non-empty target directory.
                              serve/validate/template-preview: force a template
                              update check (same as --refresh).
@@ -109,6 +114,7 @@ Examples
   tsukuru --init --name first_article
   cd first_article
   tsukuru serve
+  tsukuru show
   tsukuru preview --port 4000 --open
   tsukuru serve --preview-dir home
   tsukuru config --preview-dir home

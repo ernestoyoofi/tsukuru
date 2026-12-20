@@ -13,9 +13,6 @@
     "README.md",
     "LICENSE"
   ],
-  "engines": {
-    "node": ">=20.9.0"
-  },
   "scripts": {
     "start": "node bin/tsukuru.js",
     "start:bun": "bun bin/tsukuru.js",

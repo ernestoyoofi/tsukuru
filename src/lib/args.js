@@ -3,6 +3,7 @@ export const COMMAND_ALIASES = {
   create: "init",
   new: "init",
   serve: "serve",
+  show: "serve",
   preview: "serve",
   look: "serve",
   validate: "validate",
@@ -63,6 +64,7 @@ export function parseArgs(rawArgv) {
     refresh: false,
     offline: false,
     open: false,
+    agentFiles: null,
     save: false,
     passthrough: [],
     help: false,
@@ -99,6 +101,7 @@ export function parseArgs(rawArgv) {
         options.command = "init";
         break;
       case "--serve":
+      case "--show":
       case "--preview":
         options.command = "serve";
         break;
@@ -177,6 +180,12 @@ export function parseArgs(rawArgv) {
         break;
       case "--offline":
         options.offline = true;
+        break;
+      case "--with-agent-files":
+        options.agentFiles = true;
+        break;
+      case "--without-agent-files":
+        options.agentFiles = false;
         break;
       case "--open":
         options.open = true;
