@@ -3,6 +3,7 @@
 import { ArrowUp } from "@gravity-ui/icons";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/cn";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -32,7 +33,10 @@ export default function BackToTop() {
               behavior: reduceMotion ? "auto" : "smooth",
             })
           }
-          className="fixed right-4 bottom-4 z-100 flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-neutral-300 bg-white text-neutral-800 shadow-md hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 md:right-5 md:bottom-5 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
+          className={cn(
+            "fixed right-4 bottom-4 z-100 flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-800 shadow-md hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 md:right-5 md:bottom-5",
+            "dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700",
+          )}
         >
           <ArrowUp width={18} height={18} />
         </motion.button>

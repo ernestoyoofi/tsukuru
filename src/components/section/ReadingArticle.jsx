@@ -80,7 +80,9 @@ export default function ReadingArticle({ data = {} }) {
             <Reader content={data?.content || ""} />
           </div>
           <div className="mt-9 mb-4 border-b border-dashed border-neutral-300" />
-          <Comment data={data?.giscus || {}} />
+          {data && Object.keys(data)[0] && data?.repoId && (
+            <Comment data={data?.giscus || {}} />
+          )}
         </div>
         <div className="self-start sticky top-16.5 left-0 w-full xl:h-[calc(100dvh-80px)] xl:w-97.5 xl:border-dashed xl:pl-3 py-3 overflow-y-auto overflow-x-hidden">
           <TableOfContents className="mb-2 hidden xl:block" />

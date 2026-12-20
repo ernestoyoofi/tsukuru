@@ -3,6 +3,7 @@
 import { ChevronDown } from "@gravity-ui/icons";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { cn } from "@/lib/cn";
 
 const headingSelector = [2, 3, 4, 5, 6]
   .map((level) => `h${level}[data-markdowncontent-header-h${level}]`)
@@ -132,15 +133,23 @@ export default function TableOfContents({ className = "", mobile = false }) {
   if (!headings.length) return null;
 
   return (
-    <nav aria-label="Table of contents" className={`relative ${className}`}>
-      <h4 className={`my-2 font-semibold ${mobile ? "text-lg" : ""}`}>
+    <nav
+      aria-label="Table of contents"
+      className={cn(
+        "relative",
+        mobile && canExpand && "mb-8 pb-6",
+        !mobile && !canExpand && "pb-2",
+        className,
+      )}
+    >
+      <h4 className={cn("my-2 font-semibold", mobile && "text-lg")}>
         {!mobile && (
           <span className="mr-1 font-bold text-neutral-600 underline dark:text-neutral-400">
             #
           </span>
         )}
         {!mobile && " "}
-        Table of contents
+        Table Of Contents
       </h4>
       <motion.div
         animate={{ height: listHeight ?? "auto" }}
@@ -154,7 +163,7 @@ export default function TableOfContents({ className = "", mobile = false }) {
         <ol
           ref={listRef}
           id={listId}
-          className={`list-none ${canExpand && !mobile ? "pb-2" : ""}`}
+          className={cn("list-none", canExpand && !mobile && "pb-2")}
         >
           {visibleHeadings.map((heading) => (
             <motion.li
@@ -205,7 +214,13 @@ export default function TableOfContents({ className = "", mobile = false }) {
           aria-expanded={expanded && !isClosing}
           aria-controls={listId}
           onClick={toggleExpanded}
-          className={`absolute inset-x-0 z-10 mx-auto flex h-8 w-fit cursor-pointer items-center justify-center gap-1 text-xs font-medium text-neutral-600 underline-offset-4 hover:text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 dark:text-neutral-400 dark:hover:text-white ${mobile ? "-bottom-4 rounded-md border border-neutral-300 bg-background px-3 dark:border-neutral-700" : "bottom-0 px-2"}`}
+          className={cn(
+            "absolute z-10 flex h-8 w-fit cursor-pointer items-center gap-1 text-xs font-medium text-neutral-600 underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 dark:text-neutral-400 dark:hover:text-white",
+            mobile &&
+              "inset-x-0 -bottom-4 mx-auto justify-center rounded-md border border-neutral-300 bg-background px-3 dark:border-neutral-700",
+            !mobile &&
+              "right-0 bottom-0 justify-end rounded-xl bg-background px-3 hover:underline",
+          )}
         >
           {expanded ? "Show less" : "Show more"}
           <motion.span

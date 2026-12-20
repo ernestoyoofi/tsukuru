@@ -2,6 +2,17 @@
 
 All notable changes from Tsukuru `1.0.0` through `1.1.0` are documented here.
 
+## [1.1.1] - 2026-12-20
+
+### Changed
+
+- Refined table-of-contents spacing and responsive margins.
+- Moved the desktop table-of-contents toggle from the center to the right.
+
+### Fixed
+
+- Fixed the comment section rendering when Giscus configuration is missing.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added
