@@ -3,13 +3,15 @@
 Initialize, preview, validate, and publish
 [Tsukuru](https://github.com/ernestoyoofi/tsukuru) blogs.
 
-**Bun is recommended.** If Bun is installed, the CLI uses it automatically,
-even when started through Node. Set `TSUKURU_RUNTIME=node` to force Node.js.
+**Bun is recommended, but not required.** The CLI runs with only Bun (no
+Node.js) or only Node.js (no Bun). If Bun is installed, the CLI uses it
+automatically, even when started through Node. Set `TSUKURU_RUNTIME=node`
+to force Node.js.
 
 ## Requirements
 
-- **Bun 1.1+ (recommended)**
-- Node.js **20.9+** for the `tsukuru` launcher, or as a full fallback
+- **Bun 1.1+ (recommended)**, or Node.js **20.9+** as a fallback. Only one
+  of the two runtimes is required.
 - `git`
 
 ## Install
@@ -29,17 +31,17 @@ The command is `tsukuru`.
 ## Quick start
 
 ```sh
-tsukuru init first_article
-cd first_article
+tsukuru init first-article
+cd first-article
 tsukuru serve
-  tsukuru show
+tsukuru show
 tsukuru validate
 tsukuru publish
 ```
 
-Project names may contain only `A-Z`, `a-z`, `0-9`, `_`, and `.`. Spaces,
-hyphens, and other symbols are not allowed. Use `first_article`, not
-`first-article`.
+Project names may contain only `A-Z`, `a-z`, `0-9`, `_`, and `-`. Spaces,
+dots, and other symbols are not allowed. Use `first-article`, not
+`first.article`.
 
 ## Commands
 
@@ -56,11 +58,16 @@ tsukuru --init --name first_article
 - Clones the latest `setup/structure`, removes its `.git`, and initializes a
   new repository on `main`.
 - If the name is omitted in an interactive terminal, the CLI asks for it.
+- Before init finishes, the CLI asks whether you need the AI agent files
+  (`AGENT.md` and related files for Claude Code, Codex, Antigravity, and
+  OpenCode). Answer `y`, `yes`, `ya`, or `yup` to keep them. Any other
+  answer, including pressing Enter, removes them. Use `--with-agent-files`
+  or `--without-agent-files` to skip the prompt.
 - Use `--force` to allow a non-empty target directory.
 
 ### `tsukuru serve [dir]` (alias: `tsukuru show [dir]`)
 
-Aliases: `preview`, `look`.
+Aliases: `preview`, `look`, `show`.
 
 ```sh
 tsukuru serve
@@ -191,6 +198,8 @@ Set `TSUKURU_HOME` to use a different folder.
 --keep-temp           Keep the temporary workspace
 --no-install          Do not install dependencies
 --open                Open the preview in a browser
+--with-agent-files    init: keep AGENT.md and related AI agent files
+--without-agent-files init: remove AGENT.md and related AI agent files
 ```
 
 Run `tsukuru help` for the full list.
