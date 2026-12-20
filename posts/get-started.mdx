@@ -24,7 +24,7 @@ Every post begins with a YAML frontmatter block between the `---` lines. It cont
 | `title`       | string              | Yes      | -          | Post title; must contain at least 2 characters. |
 | `description` | string              | Yes      | -          | Short summary; must contain at least 16 characters. |
 | `date`        | string              | Yes      | -          | Publication date in ISO 8601 format. |
-| `author`      | string \| string[]  | No       | `null`     | One author name or a list of author names. |
+| `author`      | string[]            | No       | `null`     | Author list. Each item is `"Name"` or `"Name <github/yourusername>"`. |
 | `tags`        | string[]            | No       | `[]`       | Tags that help describe and group the post. |
 | `category`    | string              | No       | `"global"` | Category used to organize the post. |
 | `canonical`   | string              | No       | `null`     | Canonical URL when this article is published elsewhere. |
@@ -40,7 +40,7 @@ image: "/images/my-article-cover.webp"
 title: "A Clear and Helpful Article Title"
 description: "A concise summary that tells readers what they will learn."
 date: "2026-08-22T15:25:02.555Z"
-author: "Your Name"
+author: ["Your Name <github/yourusername>"]
 tags: ["tutorial", "writing"]
 category: "guides"
 slug: "clear-helpful-article"
@@ -49,6 +49,8 @@ draft: true
 ```
 
 Use a quoted ISO date with a timezone, such as `2026-08-22T15:25:02.555Z`. Quote text values that contain punctuation, and keep list values inside square brackets.
+
+The `author` field must always be an array, never a plain string. Each item uses one of two formats: `"Name"` for a plain name, or `"Name <github/yourusername>"` to also link the author to a GitHub username. Examples: `author: ["Your Name"]` and `author: ["Your Name <github/yourusername>", "Second Author"]`.
 
 ## Writing Your Post
 
@@ -78,6 +80,8 @@ function greet(name) {
 Add a language identifier after the opening fence when you want syntax highlighting.
 
 ## Before Publishing
+
+Run `tsukuru validate` after creating or editing an article and fix every error it reports before publishing. Preview the result with `tsukuru show`. If the `tsukuru` command is missing, install it with `bun install -g "github:ernestoyoofi/tsukuru#setup/script"` (Bun recommended) or with npm under Node.js. If neither runtime is installed, choose one runtime first, install it, and then install the `tsukuru` script with it.
 
 - Confirm the title, description, date, and cover image are correct.
 - Check that tags, category, and slug match the article.
