@@ -9,17 +9,25 @@ fresh git repository on the `main` branch.
 ## Contents
 
 ```txt
-posts/              articles (*.mdx), including a get-started example
-public/             static files: images, icons, CNAME
-tsukuru.config.js   site configuration
-.github/workflows/  deployment workflow for the generated project
-AGENT.md            canonical instructions for AI agents
-AGENTS.md           pointer to AGENT.md for Codex and OpenCode
-CLAUDE.md           pointer to AGENT.md for Claude Code
-GEMINI.md           pointer to AGENT.md for Antigravity
-opencode.json       loads AGENT.md as an OpenCode instruction file
-.codex/             Codex support note
+posts/
+  get-started.mdx       example article, replace it with your own posts
+public/
+  assets/.here          extra static assets, copied as-is
+  images/.here          images referenced by articles, e.g. /images/cover.webp
+tsukuru.config.js       site configuration, copied over the template config
+.github/workflows/
+  tsukuru.yml           build and deploy workflow (see Deployment below)
+AGENT.md                canonical instructions for AI agents
+AGENTS.md               pointer to AGENT.md for Codex and OpenCode
+CLAUDE.md               pointer to AGENT.md for Claude Code
+GEMINI.md               pointer to AGENT.md for Antigravity
+opencode.json           loads AGENT.md as an OpenCode instruction file
+.codex/config.toml      Codex support note
 ```
+
+Two optional files at the project root are picked up by the workflow
+when present: `CNAME` (copied to `public/CNAME` in the build) and
+`favicon.ico` (copied to `src/app/favicon.ico` in the template).
 
 ## Create a project from this structure
 
@@ -92,6 +100,38 @@ tsukuru publish    # commit and push posts and site changes
 
 Run `tsukuru validate` after creating or editing an article and fix
 every error it reports before publishing.
+
+## Deployment
+
+`.github/workflows/tsukuru.yml` deploys a generated project on every
+push to `main` (or manually via `workflow_dispatch`). It does not build
+this content branch directly. Instead it:
+
+1. Checks out this content repository.
+2. Clones the template repository (`ernestoyoofi/tsukuru`, branch `main`
+   by default) next to it.
+3. Removes the template default content (`posts/`, `images/`,
+   `public/assets/*`, `public/images/*`, `template-content/`).
+4. Layers this project in: `tsukuru.config.js`, `posts/`, `public/`,
+   plus optional root `CNAME` and `favicon.ico`.
+5. Installs dependencies with npm, validates posts with
+   `node tsukuru.valid.test.js`, and runs `npm run build`.
+6. Verifies the static `out/` output, adds `.nojekyll`, and force-pushes
+   it as a standalone deployment branch.
+
+Configuration lives in repository variables and secrets:
+
+| Name              | Kind     | Default              | Purpose                                  |
+|---------------|----------|----------------------|------------------------------------------|
+| `TEMPLATE`        | variable | `ernestoyoofi/tsukuru` | Template repository to clone           |
+| `TEMPLATE_BRANCH` | variable | `main`               | Template branch to clone                 |
+| `DEPLOY`          | variable | required             | Repository that receives the deploy push |
+| `DEPLOY_BRANCH`   | variable | `web-push`           | Branch the static output is pushed to    |
+| `GH_TOKEN`        | secret   | required             | Clones the template, fallback push token |
+
+The deploy push tries the built-in `GITHUB_TOKEN` first and falls back
+to `GH_TOKEN`. Point `DEPLOY_BRANCH` at the branch your host serves
+(for example `gh-pages` for GitHub Pages).
 
 ## For AI agents
 
